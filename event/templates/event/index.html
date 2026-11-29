@@ -1,0 +1,211 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ event.name }} | {{ event.edition }}</title>
+  <meta name="description" content="{{ event.name }} {{ event.edition }}: build a LEGO Technic combat robot and fight for the national title.">
+  <link rel="icon" href="{% static 'event/img/favicon.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'event/css/style.css' %}">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a href="#top" class="nav-logo" aria-label="{{ event.name }} home">
+      <img src="{% static 'event/img/mascot.png' %}" alt="" width="40" height="28">
+      <span>BrickFight <b>TN</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#rules">Rules</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" href="{{ registration_url }}" target="_blank" rel="noopener">Register</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="embers" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span class="dot"></span> {{ event.edition }}</p>
+      <img class="hero-logo" src="{% static 'event/img/logo.png' %}" alt="{{ event.name }}" width="1649" height="825">
+      <p class="hero-tag">Build it. Drive it. <em>Break it.</em><br>Tunisia's LEGO Technic robot combat championship.</p>
+      <ul class="hero-meta">
+        <li><span>Date</span>{{ event.date }}</li>
+        <li><span>Venue</span>{{ event.venue }}, {{ event.city }}</li>
+        <li><span>Register by</span>{{ event.deadline }}</li>
+      </ul>
+      <div class="hero-cta">
+        <a class="btn" href="{{ registration_url }}" target="_blank" rel="noopener">Register your team</a>
+        <a class="btn btn-ghost" href="#rules">Read the rules</a>
+      </div>
+      <div class="countdown" data-date="{{ event_date_iso }}" aria-label="Countdown to the event">
+        <div><b data-unit="d">--</b><span>Days</span></div>
+        <div><b data-unit="h">--</b><span>Hours</span></div>
+        <div><b data-unit="m">--</b><span>Min</span></div>
+        <div><b data-unit="s">--</b><span>Sec</span></div>
+      </div>
+    </div>
+    <img class="hero-robots" src="{% static 'event/img/robots.jpg' %}" alt="A lineup of LEGO Technic combat robots built by competitors" width="1808" height="370">
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <p class="kicker">What is BrickFight</p>
+      <h2>Robot combat, <span class="red">brick by brick.</span></h2>
+      <p class="lead">Teams build fighting robots from LEGO Technic parts and battle them head to head in a closed arena. Inspired by BattleBots, open to every age, and built around one idea: learn by building, breaking and rebuilding.</p>
+      <div class="steps">
+        {% for s in steps %}
+        <article class="step">
+          <span class="step-num">{{ s.num }}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section class="section section-alt" id="rules">
+    <div class="wrap">
+      <p class="kicker">Rules & robot specs</p>
+      <h2>Know the limits before you build.</h2>
+      <div class="specs">
+        {% for sp in specs %}
+        <div class="spec"><span>{{ sp.label }}</span><b>{{ sp.value }}</b></div>
+        {% endfor %}
+      </div>
+      <div class="rules-grid">
+        <div>
+          <h3 class="sub">Categories</h3>
+          <div class="cats">
+            {% for c in categories %}
+            <div class="cat">
+              <div class="cat-head"><b>{{ c.name }}</b><span>{{ c.ages }}</span></div>
+              <p>{{ c.text }}</p>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        <div>
+          <h3 class="sub">Core rules</h3>
+          <ol class="rules">
+            {% for r in rules %}<li>{{ r }}</li>{% endfor %}
+          </ol>
+          <a class="link" href="#">Download the full rulebook (PDF) &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE & PRIZES -->
+  <section class="section" id="schedule">
+    <div class="wrap two-col">
+      <div>
+        <p class="kicker">Schedule</p>
+        <h2>Fight day.</h2>
+        <ol class="timeline">
+          {% for item in schedule %}
+          <li><time>{{ item.time }}</time><span>{{ item.title }}</span></li>
+          {% endfor %}
+        </ol>
+      </div>
+      <div>
+        <p class="kicker">Prizes</p>
+        <h2>What's on the line.</h2>
+        <div class="prizes">
+          {% for p in prizes %}
+          <div class="prize{% if forloop.first %} prize-gold{% endif %}">
+            <span class="prize-place">{{ p.place }}</span>
+            <div><b>{{ p.title }}</b><span>{{ p.reward }}</span></div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="section section-alt section-tight" id="partners">
+    <div class="wrap">
+      <p class="kicker center">Partners</p>
+      <div class="partners">
+        {% for p in partners %}<div class="partner">{{ p }}</div>{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap faq-wrap">
+      <p class="kicker">FAQ</p>
+      <h2>Questions, answered.</h2>
+      <div class="faq">
+        {% for f in faqs %}
+        <details>
+          <summary>{{ f.q }}</summary>
+          <p>{{ f.a }}</p>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRATION BANNER -->
+  <section class="register" id="register">
+    <div class="wrap register-inner">
+      <img class="register-mascot" src="{% static 'event/img/mascot.png' %}" alt="" width="200" height="140">
+      <div class="register-text">
+        <h2>Ready to enter the arena?</h2>
+        <p>Registration closes <b>{{ event.deadline }}</b>. Spots are limited, so sign your team up early.</p>
+      </div>
+      <a class="btn btn-dark" href="{{ registration_url }}" target="_blank" rel="noopener">Register now &rarr;</a>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <img src="{% static 'event/img/logo.png' %}" alt="{{ event.name }}" width="180" height="90" class="footer-logo">
+      <p class="muted">Organized by {{ event.organizer }}.</p>
+    </div>
+    <div>
+      <h4>Event</h4>
+      <a href="#about">About</a>
+      <a href="#rules">Rules</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="mailto:{{ event.email }}">{{ event.email }}</a>
+      <span class="muted">{{ event.phone }}</span>
+      <span class="muted">{{ event.venue }}, {{ event.city }}</span>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <a href="{{ event.instagram }}">Instagram</a>
+      <a href="{{ event.facebook }}">Facebook</a>
+      <a href="{{ event.youtube }}">YouTube</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; {% now "Y" %} {{ event.name }}. All rights reserved.</span>
+    <a href="#top">Back to top &uarr;</a>
+  </div>
+</footer>
+
+<script src="{% static 'event/js/main.js' %}" defer></script>
+</body>
+</html>
