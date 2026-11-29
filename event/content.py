@@ -59,7 +59,20 @@ PRIZES = [
     {"place": "★", "title": "Best Design Award", "reward": "[PRIZE]"},
 ]
 
-PARTNERS = ["[PARTNER 1]", "[PARTNER 2]", "[PARTNER 3]", "[PARTNER 4]", "[PARTNER 5]", "[PARTNER 6]"]
+TRAINING = {
+    "date": "[NEXT TRAINING DATE]",
+    "place": "[TRAINING LOCATION]",
+    "text": "Hands-on build sessions with our coaches. Learn chassis design, drive systems and weapons, then test your robot in a real arena.",
+    "points": ["Beginner friendly", "Coaches on site", "Arena test runs"],
+}
+
+KIT = {
+    "price": "[KIT PRICE]",
+    "text": "Everything you need to build a competition-ready robot: Technic parts, motors, battery box and remote receiver.",
+    "points": ["Competition legal", "Motors + controller", "Build guide included"],
+}
+
+PARTNERS =["[PARTNER 1]", "[PARTNER 2]", "[PARTNER 3]", "[PARTNER 4]", "[PARTNER 5]", "[PARTNER 6]"]
 
 FAQS = [
     {"q": "Do I need experience to join?", "a": "No. The Junior category is made for first-time builders, and [ORGANIZER] can share starter build guides."},

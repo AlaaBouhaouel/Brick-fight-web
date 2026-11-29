@@ -51,4 +51,6 @@ STORAGES = {
 
 # Event settings (override with environment variables on Railway)
 REGISTRATION_URL = os.environ.get("REGISTRATION_URL", "https://forms.gle/REPLACE_ME")
-EVENT_DATE_ISO = os.environ.get("EVENT_DATE_ISO", "2027-03-20T09:00:00+01:00")
+TRAINING_URL = os.environ.get("TRAINING_URL", "https://forms.gle/REPLACE_ME_TRAINING")
+KIT_URL = os.environ.get("KIT_URL", "https://forms.gle/REPLACE_ME_KIT")
+EVENT_DATE_ISO =os.environ.get("EVENT_DATE_ISO", "2027-03-20T09:00:00+01:00")
